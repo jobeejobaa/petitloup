@@ -1,0 +1,167 @@
+<% content_for :title, "Petit Loup Location" %>
+
+<div class="pl-page">
+  <header class="pl-header">
+    <div class="pl-header-inner">
+      <div class="pl-logo">
+        <div class="pl-logo-badge" aria-hidden="true">🐺</div>
+        <div>
+          <h1>Petit Loup Location</h1>
+          <p>Location de materiel de puericulture, simple et joyeuse</p>
+        </div>
+      </div>
+
+      <div class="pl-header-actions">
+        <% if user_signed_in? %>
+          <%= link_to orders_path, class: "pl-cart" do %>
+            <span>Panier</span>
+            <span id="cart-count" class="pl-cart-count"><%= @cart_count %></span>
+          <% end %>
+        <% else %>
+          <%= link_to "Se connecter", new_user_session_path, class: "pl-btn pl-btn-outline" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+
+  <section class="pl-hero">
+    <div>
+      <h2>Du materiel clean, facile a reserver</h2>
+      <p>Choisis la duree, filtre par age et categorie, puis ajoute au panier en un clic.</p>
+    </div>
+    <div class="pl-hero-card">
+      <div>
+        <span class="pl-hero-kpi">+<%= Product.available.count %></span>
+        <span class="pl-hero-label">produits disponibles</span>
+      </div>
+      <div>
+        <span class="pl-hero-kpi"><%= @current_duration %></span>
+        <span class="pl-hero-label">tarif affiche</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-filters">
+    <%= form_with url: products_path, method: :get, local: true, class: "pl-filter-form" do |f| %>
+      <div class="pl-category-row">
+        <button type="submit" name="category" value="all" class="pl-cat-btn <%= "active" if @current_category == "all" %>">🎈 Tous</button>
+        <% Product::CATEGORIES.each do |cat| %>
+          <button type="submit" name="category" value="<%= cat %>" class="pl-cat-btn <%= "active" if @current_category == cat %>" data-cat="<%= cat %>">
+            <%= Product::CATEGORY_ICONS[cat] %> <%= Product::CATEGORY_LABELS[cat] %>
+          </button>
+        <% end %>
+      </div>
+
+      <div class="pl-filter">
+        <label for="category">Categorie</label>
+        <select name="category" id="category">
+          <option value="all" <%= "selected" if @current_category == "all" %>>Toutes</option>
+          <% Product::CATEGORIES.each do |cat| %>
+            <option value="<%= cat %>" <%= "selected" if @current_category == cat %>><%= Product::CATEGORY_LABELS[cat] %></option>
+          <% end %>
+        </select>
+      </div>
+
+      <div class="pl-filter">
+        <label for="age">Age</label>
+        <select name="age" id="age">
+          <option value="all" <%= "selected" if @current_age == "all" %>>Tous</option>
+          <% @products.map(&:age_range).compact.uniq.sort.each do |age| %>
+            <option value="<%= age %>" <%= "selected" if @current_age == age %>><%= age %></option>
+          <% end %>
+        </select>
+      </div>
+
+      <div class="pl-filter">
+        <label for="duration">Duree</label>
+        <select name="duration" id="duration">
+          <option value="day" <%= "selected" if @current_duration == "day" %>>Jour</option>
+          <option value="week" <%= "selected" if @current_duration == "week" %>>Semaine</option>
+          <option value="month" <%= "selected" if @current_duration == "month" %>>Mois</option>
+        </select>
+      </div>
+
+      <div class="pl-filter">
+        <label for="max_price">Prix max</label>
+        <input type="number" name="max_price" id="max_price" min="0" max="500" value="<%= @max_price %>">
+      </div>
+
+      <div class="pl-filter">
+        <label for="sort">Tri</label>
+        <select name="sort" id="sort">
+          <option value="newest" <%= "selected" if @current_sort == "newest" %>>Nouveautes</option>
+          <option value="price-asc" <%= "selected" if @current_sort == "price-asc" %>>Prix croissant</option>
+          <option value="price-desc" <%= "selected" if @current_sort == "price-desc" %>>Prix decroissant</option>
+          <option value="name" <%= "selected" if @current_sort == "name" %>>Nom</option>
+        </select>
+      </div>
+
+      <div class="pl-filter pl-filter-actions">
+        <%= f.submit "Filtrer", class: "pl-btn" %>
+        <%= link_to "Reinitialiser", products_path, class: "pl-btn pl-btn-ghost" %>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="pl-grid">
+    <% if @products.any? %>
+      <% @products.each do |product| %>
+        <article class="pl-card">
+          <div class="pl-card-top" style="--chip-color: <%= product.category_color %>">
+            <span class="pl-chip"><%= product.category_icon %> <%= product.category_label %></span>
+            <% if product.badge.present? %>
+              <span class="pl-badge"><%= product.badge %></span>
+            <% end %>
+          </div>
+
+          <div class="pl-card-body">
+            <h3><%= product.name %></h3>
+            <p class="pl-desc"><%= product.description.presence || "Materiel fiable et facile a nettoyer." %></p>
+
+            <div class="pl-meta">
+              <span>Age: <strong><%= product.age_range.presence || "Tous" %></strong></span>
+              <span>Caution: <strong><%= product.deposit %>€</strong></span>
+            </div>
+          </div>
+
+          <div class="pl-card-footer">
+            <div class="pl-price">
+              <span class="pl-price-value"><%= product.price_for(@current_duration) %>€</span>
+              <span class="pl-price-label">/<%= @current_duration %></span>
+            </div>
+
+            <% if user_signed_in? %>
+              <%= form_with url: cart_items_path, method: :post, data: { turbo: true }, class: "pl-cart-form" do |f| %>
+                <%= hidden_field_tag :product_id, product.id %>
+                <%= hidden_field_tag :duration, @current_duration %>
+                <%= f.submit "Ajouter", class: "pl-btn pl-btn-small" %>
+              <% end %>
+            <% else %>
+              <%= link_to "Se connecter", new_user_session_path, class: "pl-btn pl-btn-small" %>
+            <% end %>
+          </div>
+        </article>
+      <% end %>
+    <% else %>
+      <div class="pl-empty">
+        <h3>Aucun produit ne correspond aux filtres.</h3>
+        <p>Essaie d'elargir la categorie ou le prix maximum.</p>
+      </div>
+    <% end %>
+  </section>
+
+  <% if user_signed_in? %>
+    <section class="pl-cart-panel">
+      <div class="pl-cart-panel-header">
+        <h3>Ton panier</h3>
+      </div>
+      <div id="cart-items-container">
+        <%= render partial: "shared/cart_items", locals: { cart_items: @cart_items } %>
+      </div>
+      <div id="cart-totals">
+        <%= render partial: "shared/cart_totals", locals: { cart_items: @cart_items } %>
+      </div>
+      <%= link_to "Voir le panier", orders_path, class: "pl-btn" %>
+    </section>
+  <% end %>
+</div>

@@ -1,0 +1,18 @@
+<% if cart_items.any? %>
+  <ul class="pl-cart-list">
+    <% cart_items.each do |item| %>
+      <li class="pl-cart-item">
+        <div>
+          <strong><%= item.product.name %></strong>
+          <span class="pl-cart-meta">x<%= item.quantity %> · <%= item.duration %></span>
+        </div>
+        <div class="pl-cart-actions">
+          <span class="pl-cart-price"><%= item.product.price_for(item.duration) * item.quantity %>€</span>
+          <%= button_to "Supprimer", cart_item_path(item), method: :delete, form: { data: { turbo: true } }, class: "pl-btn pl-btn-small" %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="pl-cart-empty">Ton panier est vide.</p>
+<% end %>

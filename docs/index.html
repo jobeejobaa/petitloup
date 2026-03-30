@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petit Loup Location - Matériel de Puériculture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pop-yellow: #FFD93D;
+            --pop-pink: #FF6B9D;
+            --pop-blue: #4ECDC4;
+            --pop-green: #95E1D3;
+            --pop-orange: #FFA07A;
+            --pop-purple: #C7CEEA;
+            --pop-red: #FF6B6B;
+            --dark: #2C3E50;
+            --light: #F7F9FC;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* ANIMATED BACKGROUND */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape:nth-child(1) { top: 10%; left: 10%; width: 80px; height: 80px; background: var(--pop-yellow); border-radius: 50%; animation-delay: 0s; }
+        .shape:nth-child(2) { top: 20%; right: 20%; width: 120px; height: 120px; background: var(--pop-pink); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); animation-delay: 2s; }
+        .shape:nth-child(3) { bottom: 30%; left: 20%; width: 100px; height: 100px; background: var(--pop-blue); border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; animation-delay: 4s; }
+        .shape:nth-child(4) { bottom: 10%; right: 10%; width: 150px; height: 150px; background: var(--pop-green); clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); animation-delay: 6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(30px) rotate(-5deg); }
+        }
+
+        /* HEADER */
+        header {
+            background: var(--white);
+            padding: 20px;
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-bottom: 6px dashed var(--pop-yellow);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--pop-yellow), var(--pop-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 
+                0 8px 0 var(--pop-orange),
+                0 15px 20px rgba(0,0,0,0.2);
+            animation: wiggle 2s ease-in-out infinite;
+            border: 4px solid var(--dark);
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .logo-text h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--pop-pink), var(--pop-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-family: 'Comic Neue', cursive;
+            color: var(--pop-blue);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-pop {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cart {
+            background: linear-gradient(135deg, var(--pop-yellow), var(--pop-orange));
+            color: var(--dark);
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, var(--pop-pink), var(--pop-purple));
+            color: white;
+        }
+
+        .btn-pop:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-pop:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-pop::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-pop:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* NAVIGATION */
+        .nav-container {
+            background: var(--white);
+            padding: 20px;
+            position: relative;
+            z-index: 99;
+        }
+
+        .categories-nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            padding: 15px 25px;
+            border: 4px solid var(--dark);
+            border-radius: 20px;
+            background: var(--white);
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 0 var(--dark);
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 var(--dark);
+        }
+
+        .cat-btn.active {
+            background: var(--pop-yellow);
+        }
+
+        .cat-btn[data-cat="lits"] { background: var(--pop-blue); }
+        .cat-btn[data-cat="chaises"] { background: var(--pop-pink); }
+        .cat-btn[data-cat="tapis"] { background: var(--pop-green); }
+        .cat-btn[data-cat="jeux-bois"] { background: var(--pop-orange); }
+        .cat-btn[data-cat="plage"] { background: var(--pop-yellow); }
+        .cat-btn[data-cat="plein-air"] { background: var(--pop-purple); }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* FILTERS */
+        .filters-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 
+                0 15px 0 rgba(0,0,0,0.1),
+                0 20px 40px rgba(0,0,0,0.1);
+            border: 4px solid var(--dark);
+        }
+
+        .filters-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--pop-pink);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-label {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        select, input[type="range"] {
+            padding: 15px;
+            border: 3px solid var(--dark);
+            border-radius: 15px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            background: var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        select:focus, input[type="range"]:focus {
+            outline: none;
+            border-color: var(--pop-pink);
+            box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.2);
+        }
+
+        .price-display {
+            background: linear-gradient(135deg, var(--pop-pink), var(--pop-purple));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            text-align: center;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        /* DURATION SELECTOR */
+        .duration-selector {
+            display: flex;
+            gap: 10px;
+            background: var(--light);
+            padding: 5px;
+            border-radius: 50px;
+            border: 3px solid var(--dark);
+        }
+
+        .duration-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 40px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+            color: var(--dark);
+        }
+
+        .duration-btn.active {
+            background: var(--pop-yellow);
+            box-shadow: 0 4px 0 var(--dark);
+        }
+
+        /* PRODUCTS GRID */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        /* PRODUCT CARD */
+        .product-card {
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 5px solid var(--dark);
+            box-shadow: 
+                0 15px 0 rgba(0,0,0,0.15),
+                0 25px 50px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 
+                0 25px 0 rgba(0,0,0,0.15),
+                0 35px 60px rgba(0,0,0,0.2);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            z-index: 10;
+            transform: rotate(15deg);
+        }
+
+        .badge-pop {
+            background: var(--pop-red);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.85rem;
+            box-shadow: 
+                0 6px 0 var(--dark),
+                0 10px 20px rgba(0,0,0,0.2);
+            border: 3px solid var(--dark);
+        }
+
+        .badge-new { background: var(--pop-green); }
+        .badge-popular { background: var(--pop-orange); }
+
+        .product-image {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-pattern-1 { background: repeating-linear-gradient(45deg, var(--pop-yellow), var(--pop-yellow) 10px, var(--pop-orange) 10px, var(--pop-orange) 20px); }
+        .bg-pattern-2 { background: repeating-radial-gradient(circle at 0 0, var(--pop-pink), var(--pop-purple) 20px); }
+        .bg-pattern-3 { background: repeating-linear-gradient(90deg, var(--pop-blue), var(--pop-green) 20px); }
+        .bg-pattern-4 { background: radial-gradient(circle, var(--pop-yellow) 20%, transparent 20%) 0 0, radial-gradient(circle, var(--pop-yellow) 20%, transparent 20%) 10px 10px; background-size: 20px 20px; background-color: var(--pop-pink); }
+        .bg-pattern-5 { background: linear-gradient(135deg, var(--pop-green) 25%, transparent 25%) -10px 0, linear-gradient(225deg, var(--pop-green) 25%, transparent 25%) -10px 0, linear-gradient(315deg, var(--pop-green) 25%, transparent 25%), linear-gradient(45deg, var(--pop-green) 25%, transparent 25%); background-size: 20px 20px; background-color: var(--pop-blue); }
+        .bg-pattern-6 { background: repeating-conic-gradient(from 0deg at 50% 50%, var(--pop-purple) 0deg 10deg, var(--pop-pink) 10deg 20deg); }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: 'Comic Neue', cursive;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 2px solid var(--dark);
+        }
+
+        .product-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+
+        .age-range {
+            background: var(--pop-blue);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: var(--dark);
+            opacity: 0.8;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .pricing-section {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 3px dashed var(--pop-blue);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .price-row:last-child {
+            margin-bottom: 0;
+            padding-top: 10px;
+            border-top: 2px solid var(--dark);
+        }
+
+        .price-label {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .price-value {
+            font-family: 'Fredoka One', cursive;
+            color: var(--pop-pink);
+            font-size: 1.1rem;
+        }
+
+        .price-total {
+            font-size: 1.5rem;
+            color: var(--pop-red);
+        }
+
+        .product-footer {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-add {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--pop-blue), var(--pop-green));
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 0 var(--dark);
+            border: 3px solid var(--dark);
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 var(--dark);
+        }
+
+        .btn-add:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 var(--dark);
+        }
+
+        /* CART SIDEBAR */
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 998;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 500px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 999;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: -10px 0 50px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            border-left: 6px solid var(--dark);
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, var(--pop-yellow), var(--pop-orange));
+            padding: 30px;
+            border-bottom: 4px solid var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .close-cart {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--dark);
+            border-radius: 50%;
+            background: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 var(--dark);
+        }
+
+        .close-cart:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: var(--pop-red);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            background: var(--light);
+        }
+
+        .cart-item {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 4px solid var(--dark);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 3px solid var(--dark);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .cart-item-duration {
+            display: inline-block;
+            background: var(--pop-blue);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-price {
+            font-family: 'Fredoka One', cursive;
+            color: var(--pop-pink);
+            font-size: 1.3rem;
+        }
+
+        .remove-btn {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--dark);
+            border-radius: 50%;
+            background: var(--pop-red);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 var(--dark);
+        }
+
+        .remove-btn:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cart-empty-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .cart-empty p {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3rem;
+            color: var(--dark);
+            opacity: 0.6;
+        }
+
+        .cart-footer {
+            padding: 30px;
+            background: var(--white);
+            border-top: 4px solid var(--dark);
+        }
+
+        .cart-total-section {
+            margin-bottom: 25px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .total-row.final {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--pop-red);
+            padding-top: 15px;
+            border-top: 3px dashed var(--dark);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 25px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, var(--pop-pink), var(--pop-purple));
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 0 var(--dark);
+            border: 4px solid var(--dark);
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 0 var(--dark);
+        }
+
+        /* ADMIN PANEL */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--light);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: var(--dark);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-close-admin {
+            padding: 15px 30px;
+            border: 3px solid white;
+            border-radius: 50px;
+            background: transparent;
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-close-admin:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        .admin-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            border: 4px solid var(--dark);
+            box-shadow: 0 10px 0 rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 0 rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            border: 3px solid var(--dark);
+        }
+
+        .stat-label {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1rem;
+            color: var(--dark);
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+
+        .orders-container {
+            background: var(--white);
+            border-radius: 30px;
+            border: 4px solid var(--dark);
+            overflow: hidden;
+            box-shadow: 0 15px 0 rgba(0,0,0,0.1);
+        }
+
+        .orders-header {
+            background: var(--dark);
+            color: white;
+            padding: 25px 40px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .orders-table th {
+            background: var(--light);
+            padding: 20px;
+            text-align: left;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            color: var(--dark);
+            border-bottom: 3px solid var(--dark);
+        }
+
+        .orders-table td {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .orders-table tr:hover {
+            background: var(--light);
+        }
+
+        .order-id {
+            font-family: 'Fredoka One', cursive;
+            color: var(--pop-blue);
+            font-size: 1.2rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 2px solid var(--dark);
+        }
+
+        .status-pending { background: var(--pop-yellow); }
+        .status-confirmed { background: var(--pop-blue); color: white; }
+        .status-returned { background: var(--pop-green); }
+        .status-cancelled { background: var(--pop-red); color: white; }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 10px 20px;
+            border: 3px solid var(--dark);
+            border-radius: 15px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 var(--dark);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--dark);
+        }
+
+        .btn-action:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--dark);
+        }
+
+        .btn-confirm { background: var(--pop-blue); color: white; }
+        .btn-return { background: var(--pop-green); }
+        .btn-cancel { background: var(--pop-red); color: white; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; text-align: center; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .products-grid { grid-template-columns: 1fr; }
+            .filters-grid { grid-template-columns: 1fr; }
+            .admin-content { padding: 20px; }
+            .orders-table { font-size: 0.85rem; }
+            .orders-table th, .orders-table td { padding: 12px; }
+            .action-btns { flex-wrap: wrap; }
+        }
+
+        /* ANIMATIONS */
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .pop-in { animation: pop 0.4s ease-out; }
+    </style>
+</head>
+<body>
+    <!-- BACKGROUND SHAPES -->
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">🐺</div>
+                <div class="logo-text">
+                    <h1>Petit Loup Location</h1>
+                    <p>Matériel de puériculture 0-6 ans</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-pop btn-cart" onclick="toggleCart()">
+                    🛒 Mon Panier (<span id="cart-count">0</span>)
+                </button>
+                <button class="btn-pop btn-admin" onclick="openAdmin()">
+                    ⚙️ Admin
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <div class="nav-container">
+        <div class="categories-nav">
+            <button class="cat-btn active" data-cat="all" onclick="filterCategory('all')">🎈 Tous</button>
+            <button class="cat-btn" data-cat="lits" onclick="filterCategory('lits')">🛏️ Lits parapluie</button>
+            <button class="cat-btn" data-cat="chaises" onclick="filterCategory('chaises')">🪑 Chaises hautes</button>
+            <button class="cat-btn" data-cat="tapis" onclick="filterCategory('tapis')">🧸 Tapis</button>
+            <button class="cat-btn" data-cat="jeux-bois" onclick="filterCategory('jeux-bois')">🚂 Jeux en bois</button>
+            <button class="cat-btn" data-cat="plage" onclick="filterCategory('plage')">🏖️ Jeux de plage</button>
+            <button class="cat-btn" data-cat="plein-air" onclick="filterCategory('plein-air')">🌳 Plein air</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- FILTERS -->
+        <div class="filters-card">
+            <div class="filters-title">🔍 Filtrer les produits</div>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label class="filter-label">📅 Durée de location</label>
+                    <div class="duration-selector">
+                        <button class="duration-btn active" data-duration="day" onclick="setDuration('day')">Journée</button>
+                        <button class="duration-btn" data-duration="week" onclick="setDuration('week')">Semaine</button>
+                        <button class="duration-btn" data-duration="month" onclick="setDuration('month')">Mois</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">💰 Prix maximum</label>
+                    <input type="range" id="price-range" min="0" max="200" value="200" oninput="updatePriceDisplay()">
+                    <div class="price-display" id="price-display">200 €</div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">👶 Tranche d'âge</label>
+                    <select id="age-filter" onchange="filterProducts()">
+                        <option value="all">Tous les âges</option>
+                        <option value="0-1">0-1 an</option>
+                        <option value="1-3">1-3 ans</option>
+                        <option value="3-6">3-6 ans</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">📋 Trier par</label>
+                    <select id="sort-select" onchange="sortProducts()">
+                        <option value="newest">Nouveautés</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="name">Nom A-Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTS GRID -->
+        <div class="products-grid" id="products-grid">
+            <!-- Products injected by JS -->
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>🛒 Mon Panier</h2>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🎈</div>
+                <p>Votre panier est vide !</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-section">
+                <div class="total-row">
+                    <span>Sous-total</span>
+                    <span id="subtotal">0 €</span>
+                </div>
+                <div class="total-row">
+                    <span>Caution</span>
+                    <span id="deposit">0 €</span>
+                </div>
+                <div class="total-row final">
+                    <span>Total</span>
+                    <span id="cart-total">0 €</span>
+                </div>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">
+                🎉 Confirmer la location
+            </button>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="admin-panel" id="admin-panel">
+        <div class="admin-header">
+            <h1>⚙️ Panel Administrateur</h1>
+            <button class="btn-close-admin" onclick="closeAdmin()">Retour à la boutique</button>
+        </div>
+        <div class="admin-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--pop-yellow);">📦</div>
+                    <div class="stat-label">Locations en cours</div>
+                    <div class="stat-value" id="stat-active">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--pop-blue);">✅</div>
+                    <div class="stat-label">Locations terminées</div>
+                    <div class="stat-value" id="stat-completed">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--pop-pink);">💰</div>
+                    <div class="stat-label">Chiffre du mois</div>
+                    <div class="stat-value" id="stat-revenue">0 €</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--pop-green);">🛍️</div>
+                    <div class="stat-label">Articles loués</div>
+                    <div class="stat-value" id="stat-items">0</div>
+                </div>
+            </div>
+
+            <div class="orders-container">
+                <div class="orders-header">
+                    <span>📋 Gestion des locations</span>
+                    <button class="btn-action btn-confirm" onclick="refreshOrders()">🔄 Rafraîchir</button>
+                </div>
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>N° Location</th>
+                            <th>Date</th>
+                            <th>Client</th>
+                            <th>Articles</th>
+                            <th>Durée</th>
+                            <th>Total</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body">
+                        <!-- Orders injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA
+        const products = [
+            { id: 1, name: "Lit parapluie Dream", category: "lits", age: "0-1", prices: { day: 8, week: 35, month: 90 }, deposit: 100, badge: "POPULAIRE", image: "🛏️", pattern: "bg-pattern-1", desc: "Lit pliant ultra-léger, matelas inclus, sac de transport" },
+            { id: 2, name: "Lit parapluie Premium", category: "lits", age: "0-1", prices: { day: 12, week: 50, month: 130 }, deposit: 150, badge: "NOUVEAU", image: "🛏️", pattern: "bg-pattern-2", desc: "Double hauteur, table à langer intégrée, arche de jeux" },
+            { id: 3, name: "Chaise haute évolutive", category: "chaises", age: "0-3", prices: { day: 5, week: 25, month: 70 }, deposit: 80, image: "🪑", pattern: "bg-pattern-3", desc: "6 positions, plateau amovible, convertible tabouret" },
+            { id: 4, name: "Chaise haute compacte", category: "chaises", age: "0-2", prices: { day: 4, week: 20, month: 55 }, deposit: 60, image: "🪑", pattern: "bg-pattern-4", desc: "Pliable, s'accroche à la table, housse lavable" },
+            { id: 5, name: "Tapis d'éveil Jungle", category: "tapis", age: "0-1", prices: { day: 6, week: 30, month: 80 }, deposit: 70, badge: "POPULAIRE", image: "🦁", pattern: "bg-pattern-5", desc: "90x90cm, arches suspendues, 5 jouets inclus" },
+            { id: 6, name: "Tapis à langer nomade", category: "tapis", age: "0-2", prices: { day: 3, week: 15, month: 40 }, deposit: 30, image: "👶", pattern: "bg-pattern-6", desc: "Matelas mémoire de forme, poches rangement, étanche" },
+            { id: 7, name: "Circuit train en bois", category: "jeux-bois", age: "1-3", prices: { day: 7, week: 35, month: 95 }, deposit: 90, image: "🚂", pattern: "bg-pattern-1", desc: "50 pièces, 2 trains, gare, ponts, tunnel" },
+            { id: 8, name: "Cubes empilables", category: "jeux-bois", age: "1-3", prices: { day: 4, week: 20, month: 55 }, deposit: 40, image: "🧱", pattern: "bg-pattern-2", desc: "20 cubes colorés, chiffres, lettres, animaux" },
+            { id: 9, name: "Maxi kit plage", category: "plage", age: "1-6", prices: { day: 8, week: 40, month: 110 }, deposit: 80, badge: "TOP", image: "🏖️", pattern: "bg-pattern-3", desc: "Seau XXL, pelle, râteau, moules, arrosoir, filet" },
+            { id: 10, name: "Cerf-volant pirate", category: "plage", age: "3-6", prices: { day: 5, week: 25, month: 70 }, deposit: 50, image: "🏴‍☠️", pattern: "bg-pattern-4", desc: "120cm, queue 5m, poignées enfant, sac" },
+            { id: 11, name: "Raquettes plage", category: "plage", age: "3-6", prices: { day: 3, week: 15, month: 40 }, deposit: 30, image: "🏸", pattern: "bg-pattern-5", desc: "2 raquettes, balle mousse, filet de rangement" },
+            { id: 12, name: "Draisienne en bois", category: "plein-air", age: "1-3", prices: { day: 6, week: 30, month: 85 }, deposit: 100, image: "🚲", pattern: "bg-pattern-6", desc: "Roues EVA, selle réglable, guidon caoutchouc" },
+            { id: 13, name: "Vélo 14 pouces", category: "plein-air", age: "3-6", prices: { day: 10, week: 50, month: 140 }, deposit: 200, image: "🚴", pattern: "bg-pattern-1", desc: "Stabilisateurs, panier avant, sonnette, garde-boue" },
+            { id: 14, name: "Trottinette 3 roues", category: "plein-air", age: "1-3", prices: { day: 5, week: 25, month: 70 }, deposit: 80, image: "🛴", pattern: "bg-pattern-2", desc: "Direction inclinable, plateau antidérapant, pliable" },
+            { id: 15, name: "Set badminton junior", category: "plein-air", age: "3-6", prices: { day: 6, week: 30, month: 85 }, deposit: 70, image: "🏸", pattern: "bg-pattern-3", desc: "2 raquettes légères, 2 volants, filet 3m, piquets" },
+            { id: 16, name: "Ballons assortis x5", category: "plein-air", age: "1-6", prices: { day: 3, week: 15, month: 40 }, deposit: 20, image: "⚽", pattern: "bg-pattern-4", desc: "5 tailles différentes, gonflage inclus" }
+        ];
+
+        let cart = [];
+        let orders = [
+            { id: "LOC-001", date: "2026-03-28", customer: "Marie Dupont", items: ["Lit parapluie Dream", "Tapis d'éveil"], duration: "week", total: 65, status: "returned" },
+            { id: "LOC-002", date: "2026-03-29", customer: "Pierre Martin", items: ["Vélo 14 pouces"], duration: "day", total: 10, status: "confirmed" },
+            { id: "LOC-003", date: "2026-03-30", customer: "Sophie Bernard", items: ["Maxi kit plage", "Cerf-volant"], duration: "month", total: 180, status: "pending" }
+        ];
+
+        let currentCategory = 'all';
+        let currentDuration = 'day';
+        let maxPrice = 200;
+        let currentAge = 'all';
+        let currentSort = 'newest';
+
+        // INIT
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCart();
+            updateAdminStats();
+            renderOrders();
+        });
+
+        function getCurrentPrice(product) {
+            return product.prices[currentDuration];
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            let filtered = products.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchPrice = getCurrentPrice(p) <= maxPrice;
+                const matchAge = currentAge === 'all' || p.age === currentAge;
+                return matchCat && matchPrice && matchAge;
+            });
+
+            filtered.sort((a, b) => {
+                switch(currentSort) {
+                    case 'price-asc': return getCurrentPrice(a) - getCurrentPrice(b);
+                    case 'price-desc': return getCurrentPrice(b) - getCurrentPrice(a);
+                    case 'name': return a.name.localeCompare(b.name);
+                    default: return a.id - b.id;
+                }
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="cart-empty" style="grid-column: 1/-1;"><div class="cart-empty-icon">🔍</div><p>Aucun produit trouvé !</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const price = getCurrentPrice(p);
+                const durationLabel = { day: 'jour', week: 'semaine', month: 'mois' }[currentDuration];
+                
+                return `
+                <div class="product-card pop-in">
+                    ${p.badge ? `<div class="card-badge"><div class="badge-pop ${p.badge === 'NOUVEAU' ? 'badge-new' : p.badge === 'POPULAIRE' ? 'badge-popular' : ''}">${p.badge}</div></div>` : ''}
+                    <div class="product-image ${p.pattern}">${p.image}</div>
+                    <div class="product-info">
+                        <div class="category-tag" style="background: ${getCatColor(p.category)};">${getCatIcon(p.category)} ${getCatName(p.category)}</div>
+                        <h3 class="product-title">${p.name}</h3>
+                        <div class="product-meta">
+                            <span class="age-range">${p.age} ans</span>
+                            <span class="meta-tag">💰 Caution: ${p.deposit}€</span>
+                        </div>
+                        <p class="product-desc">${p.desc}</p>
+                        <div class="pricing-section">
+                            <div class="price-row">
+                                <span class="price-label">Prix / ${durationLabel}</span>
+                                <span class="price-value">${price} €</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">Caution</span>
+                                <span class="price-value">${p.deposit} €</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">Total location</span>
+                                <span class="price-total">${price} € + ${p.deposit}€</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <button class="btn-add" onclick="addToCart(${p.id})">🛒 Ajouter au panier</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function getCatColor(cat) {
+            const colors = {
+                'lits': 'var(--pop-blue)', 'chaises': 'var(--pop-pink)', 'tapis': 'var(--pop-green)',
+                'jeux-bois': 'var(--pop-orange)', 'plage': 'var(--pop-yellow)', 'plein-air': 'var(--pop-purple)'
+            };
+            return colors[cat] || 'var(--pop-blue)';
+        }
+
+        function getCatIcon(cat) {
+            const icons = {
+                'lits': '🛏️', 'chaises': '🪑', 'tapis': '🧸',
+                'jeux-bois': '🚂', 'plage': '🏖️', 'plein-air': '🌳'
+            };
+            return icons[cat] || '📦';
+        }
+
+        function getCatName(cat) {
+            const names = {
+                'lits': 'LIT', 'chaises': 'CHAISE', 'tapis': 'TAPIS',
+                'jeux-bois': 'JEU BOIS', 'plage': 'PLAGE', 'plein-air': 'PLEIN AIR'
+            };
+            return names[cat] || cat;
+        }
+
+        // FILTERS
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === cat);
+            });
+            renderProducts();
+        }
+
+        function setDuration(dur) {
+            currentDuration = dur;
+            document.querySelectorAll('.duration-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.duration === dur);
+            });
+            renderProducts();
+        }
+
+        function updatePriceDisplay() {
+            maxPrice = parseInt(document.getElementById('price-range').value);
+            document.getElementById('price-display').textContent = maxPrice + ' €';
+            renderProducts();
+        }
+
+        function filterProducts() {
+            currentAge = document.getElementById('age-filter').value;
+            renderProducts();
+        }
+
+        function sortProducts() {
+            currentSort = document.getElementById('sort-select').value;
+            renderProducts();
+        }
+
+        // CART
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId && item.duration === currentDuration);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ 
+                    ...product, 
+                    duration: currentDuration, 
+                    durationLabel: { day: 'Journée', week: 'Semaine', month: 'Mois' }[currentDuration],
+                    unitPrice: getCurrentPrice(product),
+                    quantity: 1 
+                });
+            }
+            
+            updateCart();
+            const btn = event.target;
+            btn.textContent = '✅ Ajouté !';
+            setTimeout(() => btn.textContent = '🛒 Ajouter au panier', 1000);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const items = document.getElementById('cart-items');
+            const count = document.getElementById('cart-count');
+            const subtotal = document.getElementById('subtotal');
+            const deposit = document.getElementById('deposit');
+            const total = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+            const subtotalVal = cart.reduce((s, i) => s + (i.unitPrice * i.quantity), 0);
+            const depositVal = cart.reduce((s, i) => s + (i.deposit * i.quantity), 0);
+            
+            count.textContent = totalItems;
+            subtotal.textContent = subtotalVal + ' €';
+            deposit.textContent = depositVal + ' €';
+            total.textContent = (subtotalVal + depositVal) + ' €';
+            
+            if (cart.length === 0) {
+                items.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🎈</div><p>Votre panier est vide !</p></div>`;
+            } else {
+                items.innerHTML = cart.map((item, idx) => `
+                    <div class="cart-item">
+                        <div class="cart-item-image" style="background: ${getCatColor(item.category)}20;">${item.image}</div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-duration">${item.durationLabel} × ${item.quantity}</div>
+                            <div class="cart-item-price">${item.unitPrice * item.quantity} € + ${item.deposit * item.quantity}€ caution</div>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${idx})">🗑️</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+            document.getElementById('cart-overlay').classList.toggle('active');
+        }
+
+        function checkout() {
+            if (cart.length === 0) { alert('Panier vide !'); return; }
+            
+            const subtotal = cart.reduce((s, i) => s + (i.unitPrice * i.quantity), 0);
+            const deposit = cart.reduce((s, i) => s + (i.deposit * i.quantity), 0);
+            
+            const newOrder = {
+                id: 'LOC-' + String(orders.length + 1).padStart(3, '0'),
+                date: new Date().toISOString().split('T')[0],
+                customer: 'Nouveau Client',
+                items: cart.map(i => i.name),
+                duration: currentDuration,
+                total: subtotal,
+                status: 'pending'
+            };
+            
+            orders.unshift(newOrder);
+            alert(`Location confirmée !\nN° ${newOrder.id}\nLocation: ${subtotal} €\nCaution: ${deposit} €\n\nMerci ! 🎉`);
+            
+            cart = [];
+            updateCart();
+            updateAdminStats();
+            renderOrders();
+            toggleCart();
+        }
+
+        // ADMIN
+        function openAdmin() {
+            document.getElementById('admin-panel').classList.add('active');
+            updateAdminStats();
+            renderOrders();
+        }
+
+        function closeAdmin() {
+            document.getElementById('admin-panel').classList.remove('active');
+        }
+
+        function updateAdminStats() {
+            const active = orders.filter(o => o.status === 'pending' || o.status === 'confirmed').length;
+            const completed = orders.filter(o => o.status === 'returned').length;
+            const revenue = orders.reduce((s, o) => s + (o.status !== 'cancelled' ? o.total : 0), 0);
+            
+            document.getElementById('stat-active').textContent = active;
+            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('stat-revenue').textContent = revenue + ' €';
+            document.getElementById('stat-items').textContent = orders.reduce((s, o) => s + o.items.length, 0);
+        }
+
+        function renderOrders() {
+            const tbody = document.getElementById('orders-table-body');
+            tbody.innerHTML = orders.map(o => `
+                <tr>
+                    <td><span class="order-id">${o.id}</span></td>
+                    <td>${o.date}</td>
+                    <td>${o.customer}</td>
+                    <td>${o.items.join(', ')}</td>
+                    <td>${{day:'Journée',week:'Semaine',month:'Mois'}[o.duration] || o.duration}</td>
+                    <td>${o.total} €</td>
+                    <td><span class="status-badge status-${o.status}">${getStatusLabel(o.status)}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            ${o.status === 'pending' ? `<button class="btn-action btn-confirm" onclick="updateOrderStatus('${o.id}', 'confirmed')">✅ Confirmer</button>` : ''}
+                            ${o.status === 'confirmed' ? `<button class="btn-action btn-return" onclick="updateOrderStatus('${o.id}', 'returned')">🔄 Retour</button>` : ''}
+                            ${(o.status === 'pending' || o.status === 'confirmed') ? `<button class="btn-action btn-cancel" onclick="updateOrderStatus('${o.id}', 'cancelled')">❌ Annuler</button>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getStatusLabel(s) {
+            const labels = { pending: 'En attente', confirmed: 'Confirmé', returned: 'Terminé', cancelled: 'Annulé' };
+            return labels[s] || s;
+        }
+
+        function updateOrderStatus(id, status) {
+            const order = orders.find(o => o.id === id);
+            if (order) { order.status = status; updateAdminStats(); renderOrders(); }
+        }
+
+        function refreshOrders() {
+            renderOrders();
+            event.target.classList.add('pop-in');
+            setTimeout(() => event.target.classList.remove('pop-in'), 400);
+        }
+    </script>
+</body>
+</html>

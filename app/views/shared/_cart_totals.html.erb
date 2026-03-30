@@ -1,0 +1,12 @@
+<% subtotal = cart_items.sum { |item| item.product.price_for(item.duration) * item.quantity } %>
+<% deposit_total = cart_items.sum { |item| item.product.deposit * item.quantity } %>
+<div class="pl-cart-totals">
+  <div>
+    <span>Sous-total</span>
+    <strong><%= subtotal %>€</strong>
+  </div>
+  <div>
+    <span>Caution</span>
+    <strong><%= deposit_total %>€</strong>
+  </div>
+</div>

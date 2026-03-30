@@ -1,0 +1,81 @@
+<% content_for :title, "Mes commandes" %>
+
+<div class="pl-page">
+  <header class="pl-header">
+    <div class="pl-header-inner">
+      <div class="pl-logo">
+        <div class="pl-logo-badge" aria-hidden="true">🐺</div>
+        <div>
+          <h1>Mes commandes</h1>
+          <p>Retrouve tes locations recentes</p>
+        </div>
+      </div>
+      <div class="pl-header-actions">
+        <%= link_to "Retour boutique", root_path, class: "pl-btn pl-btn-outline" %>
+      </div>
+    </div>
+  </header>
+
+  <section class="pl-orders">
+    <div class="pl-cart-panel">
+      <div class="pl-cart-panel-header">
+        <h3>Ton panier</h3>
+      </div>
+      <div id="cart-items-container">
+        <%= render partial: "shared/cart_items", locals: { cart_items: @cart_items } %>
+      </div>
+      <div id="cart-totals">
+        <%= render partial: "shared/cart_totals", locals: { cart_items: @cart_items } %>
+      </div>
+      <% if @cart_items.any? %>
+        <%= button_to "Passer commande", orders_path, method: :post, class: "pl-btn" %>
+      <% end %>
+    </div>
+
+    <% if @orders.any? %>
+      <% @orders.each do |order| %>
+        <article class="pl-order-card">
+          <div class="pl-order-top">
+            <div>
+              <h3><%= order.reference %></h3>
+              <p><%= order.created_at.strftime("%d/%m/%Y") %> · <%= order.duration_label %></p>
+            </div>
+            <span class="pl-order-status" style="--status-color: <%= order.status_color %>">
+              <%= order.status_label %>
+            </span>
+          </div>
+
+          <div class="pl-order-items">
+            <% order.order_items.each do |item| %>
+              <div class="pl-order-item">
+                <span><strong><%= item.product.name %></strong> x<%= item.quantity %></span>
+                <span><%= item.total_price %>€</span>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="pl-order-totals">
+            <div>
+              <span>Sous-total</span>
+              <strong><%= order.subtotal %>€</strong>
+            </div>
+            <div>
+              <span>Caution</span>
+              <strong><%= order.deposit_total %>€</strong>
+            </div>
+            <div>
+              <span>Total</span>
+              <strong><%= order.total %>€</strong>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    <% else %>
+      <div class="pl-empty">
+        <h3>Aucune commande pour l'instant</h3>
+        <p>Ajoute des produits au panier pour creer ta premiere location.</p>
+        <%= link_to "Retour boutique", root_path, class: "pl-btn" %>
+      </div>
+    <% end %>
+  </section>
+</div>
