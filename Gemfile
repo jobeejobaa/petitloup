@@ -10,7 +10,7 @@ gem "stimulus-rails"
 gem "jbuilder"
 
 gem "devise", "~> 4.9"
-gem "stripe", "~> 13.0"
+gem "stripe", "~> 19.0"
 
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "solid_cache"
